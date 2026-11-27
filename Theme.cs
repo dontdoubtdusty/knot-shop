@@ -69,7 +69,7 @@ public static class Fonts
     private static readonly ushort[] RangeData = { 0x0020, 0x017F, 0x2000, 0x206F, 0x2190, 0x21FF, 0 };
     private static System.Runtime.InteropServices.GCHandle ranges;
 
-    // Call between rlImGui.BeginInitImGui and EndInitImGui. The first font added becomes the default.
+    // Passed to Raykit's ImGuiHost.Setup, which runs it while the font atlas is open. The first font added becomes the default.
     public static void Load()
     {
         ranges = System.Runtime.InteropServices.GCHandle.Alloc(RangeData, System.Runtime.InteropServices.GCHandleType.Pinned);
@@ -80,5 +80,5 @@ public static class Fonts
         Title = io.Fonts.AddFontFromFileTTF(PathTo("fonts/ChakraPetch-Medium.ttf"), 22f, default, r);
     }
 
-    public static string PathTo(string relative) => Path.Combine(AppContext.BaseDirectory, "resources", relative);
+    private static string PathTo(string relative) => Raykit.Paths.Resource(relative);
 }

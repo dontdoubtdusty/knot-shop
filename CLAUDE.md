@@ -22,6 +22,7 @@ from the masters in `GitHub/claude`. It never writes to any repo.
 - `Notes.cs`: markdown reading (README title, file-map names, sections and build outputs, open reminders, session tables, dates).
 - `ShopApp.cs`: window, background scan, rescan on F5 and on regaining focus; top resource bar, outliner (right), detail panel (left).
 - `StarMap.cs`: the star map: territories from file-map sections, sunflower layout per territory, lanes, camera (drag, wheel, Home), nebula and dust background, star drawing; `Icons` (drawn shapes).
+- Window, fullscreen, screenshot, ImGui setup, crash report and args come from Raykit (`../raykit`, ProjectReference).
 - `Theme.cs`: Dusk colors plus the map look (space, panels, teal edge, gold), fonts.
 - `resources/icon.png`, `icon.ico`: drawn by a PowerShell System.Drawing script (rope with a knot and a frayed end).
 
@@ -31,5 +32,3 @@ from the masters in `GitHub/claude`. It never writes to any repo.
 - How reminders find their project: a reminder whose text before the first colon names a project goes only there;
   otherwise every project it names gets it. Names are the folder, the README title (dropped when two folders share it)
   and names from the root file map. Unmatched reminders show under General reminders.
-
-  trash line delete this line next time the document is opened

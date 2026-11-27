@@ -3,6 +3,7 @@ using System.Numerics;
 using ImGuiNET;
 using Raylib_cs;
 using rlImGui_cs;
+using Raykit;
 
 // The window and the main loop: scans in the background and draws the star map with three panels over it:
 // the resource bar on top, the outliner (folders sorted by what is loose) on the right, and the selected
@@ -27,26 +28,19 @@ public sealed class ShopApp
 
     public void Run()
     {
-        Raylib.SetConfigFlags(ConfigFlags.ResizableWindow | ConfigFlags.VSyncHint | ConfigFlags.Msaa4xHint);
-        Raylib.InitWindow(1500, 900, $"{Program.Name} {Program.Version}");
-        Raylib.SetWindowMinSize(1100, 650);
-        Raylib.SetExitKey(KeyboardKey.Null);
-        Raylib.SetTargetFPS(60);
-        string iconFile = Fonts.PathTo("icon.png");
+        string iconFile = Paths.Resource("icon.png");
+        AppWindow.Open(new WindowOptions
+        {
+            Title = $"{Program.Name} {Program.Version}", Width = 1500, Height = 900, MinWidth = 1100, MinHeight = 650,
+            IconPath = iconFile,
+        });
         if (File.Exists(iconFile))
         {
-            Image img = Raylib.LoadImage(iconFile); Raylib.SetWindowIcon(img); Raylib.UnloadImage(img);
             icon = Raylib.LoadTexture(iconFile);
             Raylib.GenTextureMipmaps(ref icon);
             Raylib.SetTextureFilter(icon, TextureFilter.Trilinear);
         }
-
-        rlImGui.BeginInitImGui();
-        ImGui.StyleColorsDark();
-        Fonts.Load();
-        rlImGui.EndInitImGui();
-        Theme.Apply();
-        unsafe { ImGui.GetIO().NativePtr->IniFilename = null; }
+        ImGuiHost.Setup(Fonts.Load, Theme.Apply);
 
         StartScan();
         float time = 0;
@@ -58,29 +52,26 @@ public sealed class ShopApp
             RescanOnReturn();
             HandleKeys();
             map.ViewArea = new Vector4(Margin + (selected != null ? DetailW : 0), TopH + Margin, Raylib.GetScreenWidth() - OutW - Margin * 2, Raylib.GetScreenHeight() - Margin);
-            var clicked = map.Update(dt, !ImGui.GetIO().WantCaptureMouse);
+            var clicked = map.Update(dt, !ImGuiHost.WantsMouse);
             if (clicked != null) selected = clicked.P.Name;
 
             Raylib.BeginDrawing();
             map.DrawBackground(time);
-            rlImGui.Begin();
+            ImGuiHost.Begin();
             map.Draw(selected, time);
             DrawTopBar();
             DrawOutliner();
             DrawDetailPanel();
             DrawHoverTip();
-            rlImGui.End();
-            Raylib.EndDrawing();
+            ImGuiHost.End();
 
-            if (ShotPath != null && framesSinceResult >= 0 && ++framesSinceResult == 30)
-            {
-                Image img = Raylib.LoadImageFromScreen();
-                Raylib.ExportImage(img, ShotPath);
-                Raylib.UnloadImage(img);
-                break;
-            }
+            // --shot: once the first scan has been drawn for 30 frames, save this frame and quit.
+            bool shotNow = ShotPath != null && framesSinceResult >= 0 && ++framesSinceResult == 30;
+            if (shotNow) Shot.Save(ShotPath!);
+            Raylib.EndDrawing();
+            if (shotNow) break;
         }
-        rlImGui.Shutdown();
+        ImGuiHost.Shutdown();
         Raylib.CloseWindow();
     }
 
@@ -335,6 +326,7 @@ public sealed class ShopApp
 
         // Header: name in gold on a strip, close button on the right.
         ImGui.PushFont(Fonts.Title);
+        ImGui.SetNextItemAllowOverlap(); // lets the close button on top of the strip take the click
         Strip(p == null ? "General reminders" : Display(p), null, Theme.Gold);
         ImGui.PopFont();
         Vector2 wmax = ImGui.GetWindowPos() + new Vector2(ImGui.GetWindowWidth(), 0);

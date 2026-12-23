@@ -22,7 +22,7 @@ from the masters in `GitHub/claude`. It never writes to any repo.
 - `Notes.cs`: markdown reading (README title, file-map names, sections and build outputs, open reminders, session tables, dates).
 - `ShopApp.cs`: window, background scan, rescan on F5 and on regaining focus; top resource bar, outliner (right), detail panel (left).
 - `StarMap.cs`: the star map: territories from file-map sections, sunflower layout per territory, lanes, camera (drag, wheel, Home), nebula and dust background, star drawing; `Icons` (drawn shapes).
-- Window, fullscreen, screenshot, ImGui setup, crash report and args come from Raykit (`../raykit`, ProjectReference).
+- Window, fullscreen, screenshot, ImGui setup, crash report and args come from Birb Engine (`../birb-engine`, ProjectReference).
 - `Theme.cs`: Dusk colors plus the map look (space, panels, teal edge, gold), fonts.
 - `resources/icon.png`, `icon.ico`: drawn by a PowerShell System.Drawing script (rope with a knot and a frayed end).
 

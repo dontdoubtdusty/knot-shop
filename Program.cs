@@ -1,4 +1,4 @@
-using Raykit;
+using BirbEngine;
 
 public class Program
 {
@@ -6,7 +6,7 @@ public class Program
     public const string Name = "Dusty's Knot Shop";
 
     // Reads the command line (--root folder, --shot file.png, --select folder) and starts the window.
-    // Raykit's App.Run saves any crash to crash.txt next to the app and shows it in a message box.
+    // Birb Engine's App.Run saves any crash to crash.txt next to the app and shows it in a message box.
     static void Main(string[] args)
     {
         App.Run(Name, Version, () =>

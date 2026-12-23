@@ -11,9 +11,9 @@
     <ApplicationIcon>resources/icon.ico</ApplicationIcon>
   </PropertyGroup>
 
-  <!-- Raykit (sibling folder GitHub\raykit) brings Raylib-cs, ImGui.NET and rlImgui-cs with it, so their versions live there. -->
+  <!-- Birb Engine (sibling folder GitHub\birb-engine) brings Raylib-cs, ImGui.NET and rlImgui-cs with it, so their versions live there. -->
   <ItemGroup>
-    <ProjectReference Include="..\raykit\Raykit.csproj" />
+    <ProjectReference Include="..\birb-engine\BirbEngine.csproj" />
   </ItemGroup>
 
   <ItemGroup>

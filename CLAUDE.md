@@ -15,7 +15,7 @@ from the masters in `GitHub/claude`. It never writes to any repo.
   `bin\Release\net10.0-windows\KnotShop.exe --shot out.png [--select <folder>|general]` (scans, draws, saves, quits).
 
 ## Version
-`Version` in `Program.cs`. Rules in `claude/versioning.md`.
+`Version` in `Program.cs`. Rules in `../claude/versioning.md`.
 
 ## Files
 - `Scanner.cs`: finds folders (skips build outputs: no `.git` and an exe at the top), runs git, finds versions, matches logs.

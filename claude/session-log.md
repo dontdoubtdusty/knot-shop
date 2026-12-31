@@ -1,7 +1,7 @@
 # Session log
 
 ## Open reminders
-- 0.1.0 and 0.2.0 are not committed and there is no GitHub remote yet.
+None.
 
 ## Sessions
 | # | Date | Version | Done | Next |
